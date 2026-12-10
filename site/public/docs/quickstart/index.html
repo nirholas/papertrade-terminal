@@ -75,8 +75,7 @@
 <h2 id="7-ask-an-ai-to-quote-it-first">7. Ask an AI to quote it first<a class="anchor" href="#7-ask-an-ai-to-quote-it-first" aria-label="Link to 7. Ask an AI to quote it first">#</a></h2>
 <p>Connect an assistant to the MCP server and ask it to quote the trade, show the ladder of leverage steps, and build the plan. See <a href="/docs/connect-your-ai/">Connect your AI</a>. The assistant cannot place the order. It returns the link from step 6 for you to open.</p>
 <h2 id="run-it-locally">Run it locally<a class="anchor" href="#run-it-locally" aria-label="Link to Run it locally">#</a></h2>
-<div class="code"><span class="code-lang">sh</span><button class="copy" type="button" aria-label="Copy code to clipboard">Copy</button><pre><code class="language-sh">npm install ../papertrade-sdk-0.1.0.tgz viem
-npm install
+<div class="code"><span class="code-lang">sh</span><button class="copy" type="button" aria-label="Copy code to clipboard">Copy</button><pre><code class="language-sh">npm install   # fetches papertrade-sdk from GitHub; Node ^22.20.0 || &gt;=24.5.0
 npm run dev:site</code></pre></div>
 <p>This builds the docs and the app, then serves everything with <code>wrangler pages dev</code> on <a href="http://localhost:8788">http://localhost:8788</a>. See <a href="/docs/self-hosting/">self-hosting</a>.</p>
 

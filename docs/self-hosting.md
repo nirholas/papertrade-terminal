@@ -35,8 +35,7 @@ PAPERTRADE_API_URL = "https://exchange.papertrade.xyz"
 ## Build
 
 ```sh
-npm install ../papertrade-sdk-0.1.0.tgz viem
-npm install
+npm install   # fetches papertrade-sdk from GitHub; Node ^22.20.0 || >=24.5.0
 npm run build:site
 ```
 

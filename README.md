@@ -1,17 +1,13 @@
 # papertrade-terminal
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0a8f5b?style=flat-square)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://github.com/nirholas/papertrade-terminal)
 [![HyperEVM](https://img.shields.io/badge/HyperEVM-chain_999-0a8f5b?style=flat-square)](https://papertrade.xyz)
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/papertrade-terminal?style=flat-square&color=0a8f5b)](https://github.com/nirholas/papertrade-terminal/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/nirholas/papertrade-terminal?style=flat-square&color=0a8f5b)](https://github.com/nirholas/papertrade-terminal/commits/main)
 [![MCP](https://img.shields.io/badge/MCP-read--only_server-5ad1ff?style=flat-square)](https://papertrade-terminal.pages.dev/docs/mcp/)
-[![Docs](https://img.shields.io/badge/docs-papertrade--terminal.pages.dev-0a8f5b?style=flat-square)](https://papertrade-terminal.pages.dev/docs/)
 [![Unofficial](https://img.shields.io/badge/community-unofficial-lightgrey?style=flat-square)](#the-papertrade-toolkit)
 
 [Live site](https://papertrade-terminal.pages.dev) · [Terminal](https://papertrade-terminal.pages.dev/app/) · [Docs](https://papertrade-terminal.pages.dev/docs/) · [MCP](https://papertrade-terminal.pages.dev/mcp) · [Issues](https://github.com/nirholas/papertrade-terminal/issues) · [Discussions](https://github.com/nirholas/papertrade-terminal/discussions) · [Papertrade](https://papertrade.xyz) · [Toolkit](#the-papertrade-toolkit)
 
-Unofficial, non-custodial trading terminal for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x synthetic perps exchange on Hyperliquid's HyperEVM (chain 999). Static app plus a tiny same-origin proxy, deployable on Cloudflare Pages.
+papertrade-terminal is an unofficial, non-custodial web trading terminal for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x synthetic perps exchange on Hyperliquid's HyperEVM (chain 999). Despite the name, Papertrade is not paper trading: orders use real USDC margin. It is a static app plus a tiny same-origin proxy, deployable on Cloudflare Pages, and it ships a read-only MCP server.
 
 > **Unofficial, not affiliated with Papertrade. High leverage can lose your whole margin.** Nothing here is financial advice. Review every confirmation dialog before you sign.
 
@@ -31,7 +27,7 @@ The screen has a candle chart on the left, the order ticket on the right (Trade,
 - **Fund**: deposit through `buildHyperEvmDeposit` (each step signed in your wallet, with the activation fee and minimum shown), withdraw through `prepareWithdraw` with route (HyperCore or HyperEVM), fee and minimum shown.
 - **Swap**: KyberSwap quote on HyperEVM, route, rate, minimum received, price impact, gas, exact-amount approve, and a transaction your wallet signs.
 - **Quote ladder**: besides the close-outcome table, a leverage ladder shows the bust price and room to liquidation at every leverage step for the live mark.
-- **Deep links**: `/?market=BTC&side=long&margin=1000&leverage=10` opens the terminal with the ticket prefilled behind a review banner. `?embed=1` hides marketing chrome so it can run as a window in [Papertrade OS](https://papertrade-os.pages.dev/?open=terminal).
+- **Deep links**: `/?market=BTC&side=long&margin=1000&leverage=10` opens the terminal with the ticket prefilled behind a review banner. `?embed=1` hides marketing chrome so the app can be framed inside another page.
 - **Keyboard**: `B` long, `S` short, `/` margin, `M` market, `[` `]` leverage, `1` to `4` Trade, Positions, Fund, Swap, `C` chart, `?` help, `Esc` close.
 
 ## MCP server and AI connectors
@@ -48,8 +44,9 @@ Gemini CLI, Cursor, VS Code, Claude Desktop and claude.ai, ChatGPT, the Claude a
 ## Quick start
 
 ```sh
-npm install ../papertrade-sdk-0.1.0.tgz viem   # SDK is not on npm yet
-npm install
+git clone https://github.com/nirholas/papertrade-terminal
+cd papertrade-terminal
+npm install             # Node ^22.20.0 || >=24.5.0; papertrade-sdk is not on npm and is fetched from GitHub
 npm run dev:site        # builds, then wrangler pages dev on :8788
 ```
 
@@ -95,9 +92,43 @@ cd site && npx wrangler pages deploy
 
 (`npm run build:site` first, or use `npm run deploy:site`.) The site is expected at https://papertrade-terminal.pages.dev.
 
+## FAQ
+
+### What is papertrade-terminal?
+
+A browser trading terminal for Papertrade with a candle chart, an order ticket (Trade, Fund, Swap), live positions, history and pending orders. Use the hosted one at https://papertrade-terminal.pages.dev/app/ or run your own copy on Cloudflare Pages.
+
+### Is Papertrade paper trading?
+
+No. Papertrade is a real on-chain perps exchange on HyperEVM with USDC margin and up to 1000x leverage. The terminal places real orders once you confirm and sign, so a position can lose its whole margin. `?watch=0x...` opens any account read-only.
+
+### Is it non-custodial? Can it withdraw my funds?
+
+It is non-custodial. Your wallet key never touches the page. You sign one `RegisterSessionKey` message, and a session key kept in your browser signs orders from then on. That key can open and close positions but can never withdraw. Deposits, withdrawals and swaps are signed in your wallet.
+
+### Which wallets work?
+
+Any wallet that injects an EIP-1193 provider. The terminal discovers wallets with EIP-6963, falls back to `window.ethereum`, and switches to or adds HyperEVM (chain 999).
+
+### Can an AI assistant place trades for me?
+
+No. The MCP server at https://papertrade-terminal.pages.dev/mcp is read-only and has nine tools. `build_trade_plan` returns an unsigned plan and a deep link that opens the terminal prefilled; you review and sign in your own wallet.
+
+### How do I connect Claude or another MCP client?
+
+`claude mcp add --transport http papertrade-terminal https://papertrade-terminal.pages.dev/mcp`. No API key is needed. The server is rate limited to 60 requests per minute per IP, and other clients are covered in the [Connect your AI](https://papertrade-terminal.pages.dev/docs/connect-your-ai/) guide.
+
+### How do I run it myself?
+
+Clone the repo, run `npm install`, then `npm run dev:site` and open http://localhost:8788. `npm run deploy:site` builds and runs `wrangler pages deploy`, which needs a Cloudflare login. No environment variables are required.
+
+### Why does it use a proxy?
+
+Papertrade's API sends no CORS headers, so `site/functions/api/papertrade/[[path]].ts` forwards only the public routes from the same origin. It holds no keys.
+
 ## The Papertrade toolkit
 
-Nine open-source building blocks for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x perps exchange on Hyperliquid HyperEVM. Use them together or on their own.
+Ten open-source building blocks for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x perps exchange on Hyperliquid HyperEVM. Use them together or on their own.
 
 | Project | What it does |
 |---|---|

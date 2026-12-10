@@ -89,8 +89,7 @@ pages_build_output_dir = &quot;public&quot;
 PAPERTRADE_API_URL = &quot;https://exchange.papertrade.xyz&quot;</code></pre></div>
 <p><code>PAPERTRADE_API_URL</code> is optional. Change it to point both the proxy and the MCP tools at a different Papertrade API origin.</p>
 <h2 id="build">Build<a class="anchor" href="#build" aria-label="Link to Build">#</a></h2>
-<div class="code"><span class="code-lang">sh</span><button class="copy" type="button" aria-label="Copy code to clipboard">Copy</button><pre><code class="language-sh">npm install ../papertrade-sdk-0.1.0.tgz viem
-npm install
+<div class="code"><span class="code-lang">sh</span><button class="copy" type="button" aria-label="Copy code to clipboard">Copy</button><pre><code class="language-sh">npm install   # fetches papertrade-sdk from GitHub; Node ^22.20.0 || &gt;=24.5.0
 npm run build:site</code></pre></div>
 <p><code>build:site</code> runs <code>node scripts/build-docs.mjs</code> first (docs HTML, markdown twins, <code>search-index.json</code>, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>sitemap.xml</code>), then <code>node scripts/build-site.mjs</code> (esbuild bundle with code splitting into <code>site/public/app.js</code> and <code>chunks/</code>). Use <code>npm run build:docs</code> to rebuild only the docs.</p>
 <h2 id="run-locally">Run locally<a class="anchor" href="#run-locally" aria-label="Link to Run locally">#</a></h2>
